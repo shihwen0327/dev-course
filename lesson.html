@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>講義｜dev-course</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="lesson">
+  <!-- 頁首：每頁都一樣 -->
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html">dev-course</a>
+      <nav class="site-nav">
+        <a href="index.html" class="active">課程</a>
+        <a href="glossary.html">術語表</a>
+        <a href="settings.html">設定</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <a href="index.html" class="small">← 回課程首頁</a>
+    <h1 id="lesson-title">讀取中…</h1>
+    <div id="lesson-meta" class="lesson-meta"></div>
+
+    <article id="lesson" class="lesson-body"></article>
+
+    <!-- 筆記與「完成本週」按鈕由 progress.js 放進來 -->
+    <section id="lesson-tools"></section>
+
+    <nav id="lesson-nav" class="lesson-nav"></nav>
+  </main>
+
+  <footer>dev-course — Wen 的自學課程</footer>
+
+  <!-- 程式載入順序：函式庫 → 功能模組 → 主程式 -->
+  <script src="assets/vendor/marked.min.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

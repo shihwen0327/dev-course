@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>自己做系統：24 週自學課程</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="index">
+  <!-- 頁首：每頁都一樣 -->
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html">dev-course</a>
+      <nav class="site-nav">
+        <a href="index.html" class="active">課程</a>
+        <a href="glossary.html">術語表</a>
+        <a href="settings.html">設定</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>自己做系統：24 週自學課程</h1>
+    <p class="muted">網頁原理 → Git／GitHub → JavaScript 與資料 → Apps Script → 開發流程 → 產品化</p>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <strong id="progress-text">讀取中…</strong>
+        <span id="sync-badge" class="sync-badge"></span>
+      </div>
+      <div class="progress-bar" style="margin:10px 0 14px"><span id="progress-fill"></span></div>
+      <a id="next-btn" class="btn" href="lesson.html?w=01">開始 W1</a>
+    </div>
+
+    <div id="phases"></div>
+  </main>
+
+  <footer>dev-course — Wen 的自學課程</footer>
+
+  <!-- 程式載入順序：函式庫 → 功能模組 → 主程式 -->
+  <script src="assets/vendor/marked.min.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
