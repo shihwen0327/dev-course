@@ -1,19 +1,46 @@
-# W3 練習：對照表排版（CSS）
+# W3 練習：怎麼下指示
 
-## 步驟
-1. 把 `start/` 的內容複製到你的 `glossary-site`（`index.html` 會覆蓋；如果想保留自己的詞，只複製 `style.css`，並在自己的 `index.html` 的 `<head>` 加上 `<link rel="stylesheet" href="style.css">`）
-2. 打開 `style.css`，照 TODO 寫
-3. F12 → 手機模式（Ctrl＋Shift＋M）檢查
+完整說明見講義 `lessons/week-03.md`。
 
-## 要求
-- 字體：`"Noto Sans TC", "Meiryo", sans-serif`
-- 表頭有底色
-- 表格隔列換底色（斑馬紋），提示：`tbody tr:nth-child(even)`
-- 手機上表格可以左右滑，不會撐破畫面
-- 寬度 720px 以上時，內容最寬 900px 並置中
+## 用 Claude Code 做
 
-## 完成檢查
-- [ ] iPhone 尺寸下字不會太小
-- [ ] 電腦上內容在中間，不會貼滿整個螢幕
+1. 💻 Claude 桌面 App → Code → 新的工作階段 → `shihwen0327/glossary-site`
+2. 貼上下面的指示。可以先把用語換成你自己常用的詞，但**不要放公司內部資料、圖號、客戶名稱**，因為這個 repo 是公開的：
 
-解答在 `solution/`。
+> 請在這個 repo 做一個「工程用語對照表」網頁，給我自己在工地用手機查。
+>
+> **內容**
+> - `index.html`：標題「工程用語對照表」、一句說明、一個表格、頁尾寫作者 Wen
+> - 表格 4 欄：中文／日本語／English／說明
+> - 先放這 8 個詞：PF 管、CPEV 電纜、FCPEV 電纜、埋入盒、化學錨栓、支架（架台）、分電盤、接地
+> - 外觀寫在 `style.css`，主色用深綠色
+>
+> **限制**
+> - 只用 HTML 和 CSS，不要 JavaScript、不要框架
+> - 程式碼加上繁體中文註解，讓不會寫程式的人看得懂大意
+>
+> **驗收條件**
+> - 手機寬度（375px）下文字清楚、表格可以左右滑、不會撐破畫面
+> - 電腦上內容置中、最寬 900px
+>
+> 請開分支、做完開 PR，PR 說明寫：做了什麼、我要怎麼檢查。
+
+3. Claude 做完會給你 PR 連結。這週**先不要合併**，W5–W7 會用到它。
+
+✅ 應該看到：一個 PR，裡面有 `index.html` 和 `style.css`。
+
+想先看看成果大概的樣子，可以參考 `exercises/week-03/reference/`。
+
+## 審查清單
+
+這週先用「看結果」的方式審查，W7 會教怎麼看程式碼的修改。
+
+- [ ] PR 說明有寫「做了什麼」和「怎麼檢查」
+- [ ] 檔案只有 `index.html`、`style.css`（沒有多做 JavaScript）
+- [ ] 8 個詞都在，4 欄都在
+- [ ] 請 Claude 在 PR 留言貼一張**手機寬度的截圖**，確認表格沒有撐破畫面
+- [ ] 試試看：回它「把表頭顏色改淺一點」，看它怎麼在同一個 PR 裡修改
+
+
+## 參考成果
+`reference/` 是一份參考答案，用 Live Server 或 GitHub 網頁看看，對照 Claude Code 做出來的結果。不需要一模一樣。

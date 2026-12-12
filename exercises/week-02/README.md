@@ -1,19 +1,37 @@
-# W2 練習：工程用語對照表（HTML）
+# W2 練習：Claude Code 怎麼運作
 
-## 步驟
-1. 把 `start/` 資料夾整個複製到 `C:\Users\你的名字\dev\`，改名為 `glossary-site`
-2. VS Code →「開啟資料夾」→ 選 `glossary-site`
-3. 打開 `index.html`，找到 `<!-- TODO -->` 註解，照指示補完
-4. Live Server 打開確認
+完整說明見講義 `lessons/week-02.md`。
 
-## 要求
-- 表格有 4 欄：中文／日本語／English／說明
-- 至少 8 列，用你工作上真的會用到的詞
-- 頁尾寫上你的名字
-- **不要放公司內部資料、圖號、客戶名稱**（W6 這個檔案會公開到 GitHub）
+## 用 Claude Code 做
 
-## 完成檢查
-- [ ] 每一列的格數都是 4
-- [ ] 用 F12 點表格任一格，能在 Elements 看到對應的 `<td>`
+這週建立之後 W3–W8 要用的練習 repo。
 
-解答在 `solution/index.html`（先自己做完再看）。
+**步驟 1：在 GitHub 建 repo（Claude 做不到，要自己來）**
+1. 打開 https://github.com/new
+2. Repository name：`glossary-site`
+3. 選 **Public**，其他都不要勾 → **Create repository**
+
+**步驟 2：📱 在手機開工作階段**
+1. 手機開 Claude App → Code → 新的工作階段 → 選 `shihwen0327/glossary-site`
+   （如果清單裡沒有，到 Claude 的 GitHub 連線設定，把這個 repo 加進允許清單）
+2. 貼上：
+
+> 這是一個空的 repo。請只做一件事：建立 `README.md`，內容是：
+> - 標題「工程用語對照表」
+> - 一句說明：「現場常用的中文／日本語／English 工程用語對照」
+> - 作者：Wen
+>
+> 直接 commit 到 main 就好，不用開 PR。做完告訴我 commit 的說明文字。
+
+**步驟 3：💻 在電腦確認**
+1. 電腦打開 Claude 桌面 App → Code，找到剛剛手機開的那個工作階段，看看對話是不是一樣
+2. 瀏覽器打開 `https://github.com/shihwen0327/glossary-site`
+
+✅ 應該看到：repo 首頁顯示 README 的內容；上方有「1 commit」。
+
+## 審查清單
+
+- [ ] GitHub 上的 README 內容跟你要求的一樣（標題、說明、作者）
+- [ ] 只多了 `README.md` 一個檔案，沒有多做別的事
+- [ ] 電腦上看得到手機開的工作階段
+
