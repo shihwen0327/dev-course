@@ -1,202 +1,169 @@
 ## 1. 本週目標
 
-- [ ] 看懂 **變數、函式、事件**
-- [ ] 會用 **DOM** 抓到網頁上的元素，改它的內容或隱藏它
-- [ ] 幫對照表加上「**打字就即時篩選**」的搜尋框
+- [ ] 看到程式碼時，認得出是 **HTML、CSS 還是 JS**，大概在做什麼
+- [ ] 會用 **F12 開發者工具** 找到畫面上的東西對應哪段程式碼
+- [ ] 會請 Claude Code 指出「**這個功能在哪個檔案、第幾行**」
+
+> 這週**不寫程式**。目標是看到 Claude 的修改時，能說出「它在改外觀」「它在改按鈕的動作」。
 
 ## 2. 為什麼要學這個
 
-HTML 是骨架、CSS 是外觀，**JavaScript（JS）是讓網頁會動的部分**：
-F23P2 輸入 SUPPORT 編號就跳出圖面、CAD Viewer 雙指縮放、kakeibo 上傳 PDF 自動讀取——全部都是 JS。
+審查 PR 時你會看到這種畫面：
 
-Claude 給你的程式碼裡，最長、最難懂的通常就是 JS。這週先學最基本的 4 個概念，之後讀 Claude 的程式碼就有地方下手了。
+```
+- <button>確定</button>
++ <button>保存</button>
+```
+
+紅色（-）是刪掉的、綠色（+）是加上的。看得懂大意的話，你一眼就能確認「它把按鈕文字從確定改成保存」，不用每次都問 Claude「你改了什麼」。
 
 ## 3. 原理
 
-### 3.1 變數：有名字的盒子
+### 3.1 HTML：用標籤包起來
 
-```js
-const siteName = "工程用語對照表";   // const：放了就不換
-let count = 0;                       // let：之後可以換
-count = count + 1;                   // count 變成 1
+```html
+<h1>工程用語對照表</h1>
+<p>現場常用的用語</p>
+<button id="search-btn">搜尋</button>
 ```
 
-**變數（variable／変数）** 就是一個取了名字、裝資料的盒子。
-`=` 不是「等於」，是「**把右邊的東西放進左邊的盒子**」。
-
-### 3.2 函式：把動作打包
-
-```js
-function greet(name) {
-  return "你好，" + name;
-}
-
-greet("Wen");   // 得到 "你好，Wen"
-```
-
-**函式（function／関数）** 把一段動作包起來、取個名字，要用的時候「呼叫」它。
-`name` 是**參數**：呼叫時傳進去的東西。
-像是施工要領書：「把 A 鎖到 B」寫一次，每個現場照著做。
-
-### 3.3 DOM：JS 眼中的網頁
-
-瀏覽器讀完 HTML 後，會做成一棵樹，叫 **DOM（Document Object Model）**。JS 透過它找到元素、修改元素：
-
-```js
-// 找到 id="title" 的元素
-const title = document.getElementById("title");
-
-// 改它的文字
-title.textContent = "新的標題";
-
-// 找到所有 <tbody> 裡的 <tr>（得到一整組）
-const rows = document.querySelectorAll("tbody tr");
-```
-
-`querySelectorAll` 括號裡寫的就是 **W3 學的 CSS 選擇器**。
-
-### 3.4 事件：「當…的時候，就…」
-
-**事件（event／イベント）** 是使用者或瀏覽器做的動作：點擊、打字、捲動、載入完成。
-
-```js
-const btn = document.getElementById("hello-btn");
-
-btn.addEventListener("click", function () {
-  alert("你按了按鈕");
-});
-```
-
-讀法：「**當** `btn` 被 `click` **的時候，就**執行這個函式」。
-
-常用事件：
-
-| 事件 | 什麼時候發生 |
+| 看到什麼 | 意思 |
 |---|---|
-| `click` | 點一下 |
-| `input` | 輸入框的內容改變（每打一個字） |
-| `change` | 下拉選單換選項 |
-| `DOMContentLoaded` | HTML 讀完了 |
+| `<h1>…</h1>` | 這是大標題，前後成對的叫**標籤（tag／タグ）** |
+| `<p>…</p>` | 這是一段文字 |
+| `<button>…</button>` | 這是按鈕 |
+| `id="search-btn"` | 給按鈕取名字（**屬性 attribute／属性**），JS 和 CSS 用它找到這個按鈕 |
 
-### 3.5 組合起來：即時搜尋的思路
+**認法**：很多 `< >`，像是用標籤把文字包起來 → HTML。
 
-先用中文寫步驟（**寫程式前先這樣想，是最重要的習慣**）：
+### 3.2 CSS：選誰＋怎麼改
 
-1. 找到搜尋框和表格的每一列
-2. **當**搜尋框有輸入**的時候**：
-   1. 拿到使用者打的字
-   2. 一列一列檢查：這一列的文字**有包含**那個字嗎？
-   3. 有 → 顯示；沒有 → 隱藏
+```css
+h1 {
+  color: green;
+  font-size: 24px;
+}
+```
 
-翻成 JS：
+| 看到什麼 | 意思 |
+|---|---|
+| `h1` | 要改「所有大標題」（**選擇器 selector／セレクタ**） |
+| `color: green;` | 文字顏色改成綠色 |
+| `font-size: 24px;` | 字體大小 24px |
+
+**認法**：`名稱 { 屬性: 值; }` → CSS。看到 `color`、`size`、`margin`、`background` 這種詞，就是在改外觀。
+
+### 3.3 JavaScript：當…的時候，就…
 
 ```js
-const input = document.getElementById("search");          // 1
-const rows = document.querySelectorAll("tbody tr");       // 1
+const btn = document.getElementById("search-btn");   // 找到 id 是 search-btn 的按鈕
 
-input.addEventListener("input", function () {             // 2
-  const keyword = input.value.toLowerCase();              // 2-1
-
-  rows.forEach(function (row) {                           // 2-2 一列一列
-    const text = row.textContent.toLowerCase();
-    if (text.includes(keyword)) {
-      row.hidden = false;                                 // 2-3 顯示
-    } else {
-      row.hidden = true;                                  // 2-3 隱藏
-    }
-  });
+btn.addEventListener("click", function () {           // 當按鈕被點的時候
+  alert("你按了搜尋");                                // 就跳出訊息
 });
 ```
 
-- `toLowerCase()`：轉小寫，這樣打 `cpev` 也找得到 `CPEV`
-- `forEach`：對每一個都做一次
-- `includes`：有沒有包含
-- `if … else`：如果…就…，否則…
+**認法**：有 `const`、`function`、`if`、`=>`、`addEventListener` → JS。
 
-## 4. 動手做
+讀 JS 不用懂每個字，抓三個重點就好：
+1. **找到什麼？** `getElementById("search-btn")` → 找搜尋按鈕
+2. **什麼時候？** `"click"` → 被點的時候
+3. **做什麼？** `alert(...)` → 跳出訊息
 
-### 4.1 Console：JS 的試驗場
+常見的「什麼時候」：
 
-1. 任一網頁按 F12 → 上方 **Console** 分頁
-2. 輸入下面這行，按 Enter：
+| 寫法 | 什麼時候 |
+|---|---|
+| `"click"` | 點一下 |
+| `"input"` | 輸入框每打一個字 |
+| `"change"` | 下拉選單換選項 |
+| `"load"`／`DOMContentLoaded` | 頁面載入完成 |
 
-```js
-1 + 1
-```
+### 3.4 Apps Script（`.gs`）
 
-✅ 應該看到：`2`
+長得跟 JS 一樣，但在 Google 那邊執行。看到 `SpreadsheetApp`（試算表）、`doGet`／`doPost`（接收網頁的請求）就知道是後端。W11 會詳細說明。
 
-3. 再試：
+### 3.5 註解：給人看的說明
 
-```js
-document.querySelector("h1").textContent = "我改的";
-```
+| 語言 | 註解寫法 |
+|---|---|
+| HTML | `<!-- 這是註解 -->` |
+| CSS | `/* 這是註解 */` |
+| JS／Apps Script | `// 這是註解` |
 
-✅ 應該看到：網頁的大標題變了。
+註解不會執行，是寫給人看的。**要求 Claude 加繁體中文註解**，是看懂大意最快的方法。
 
-> Console 也是**看錯誤訊息**的地方。JS 出錯時，這裡會出現紅字並告訴你第幾行。
+## 4. 用 Claude Code 做
 
-### 4.2 幫對照表加搜尋
+### 4.1 用 F12 找到畫面上的東西
 
-照 `exercises/week-04/README.md`：
+1. 💻 Chrome 打開這個課程網站的首頁
+2. 按 **F12** 打開**開發者工具（DevTools／デベロッパーツール）**
+3. 按 **Ctrl＋Shift＋C**（或左上角箭頭 ↖），滑鼠點畫面上的「W1」方塊
 
-1. 起始檔是 W3 完成版，多了空的 `script.js`
-2. 在 `script.js` 寫出 3.5 的程式（**建議自己打，不要複製**，打的過程會發現很多細節）
-3. 打 `PF`、`ケーブル`、`錨` 測試
+✅ 應該看到：右邊跳到 `<span class="week-no">W1</span>` 這行。你剛剛用 F12 找到了「畫面上這個東西」對應的 HTML。
 
-✅ 應該看到：每打一個字，表格就只剩符合的列。清空搜尋框，全部回來。
+4. 上方切到 **Console** 分頁：這裡是 JS 出錯時顯示紅字的地方（W18 會用到）
 
-### 4.3 進階（可選）
+### 4.2 請 Claude Code 帶你找程式碼
 
-在表格上方顯示「找到 N 筆」。提示：用一個變數 `count`，顯示時 `+1`，最後寫進某個元素的 `textContent`。
+1. 💻 Claude Code → 新的工作階段 → `shihwen0327/dev-course`（這個課程網站）
+2. 貼上：
 
-## 5. 常見錯誤
+> 這次**不要修改任何檔案**。我在學看懂程式碼大意，請用繁體中文、給零基礎的人回答，引用的程式碼每段不超過 10 行：
+> 1. 術語表頁面的「搜尋框」，HTML 在哪個檔案第幾行？
+> 2. 在搜尋框打字時，篩選表格的 JS 在哪個檔案、哪個函式？用「找到什麼／什麼時候／做什麼」三點說明
+> 3. 網站的主色（綠色）是在哪個 CSS 檔案的哪一行設定的？如果要改成藍色，要改哪裡？
+> 4. 講義頁下方「完成本週」按鈕，按下去之後資料會經過哪些檔案、最後存到哪裡？
 
-| Console 錯誤訊息 | 原因 | 解法 |
-|---|---|---|
-| `Cannot read properties of null (reading 'addEventListener')` | `getElementById` 找不到元素：id 打錯，或 JS 比 HTML 先執行 | 檢查 id 拼字；`<script>` 放在 `</body>` 前面 |
-| `xxx is not defined` | 變數或函式名稱打錯（大小寫也算） | `textcontent` ≠ `textContent` |
-| `Unexpected token` | 括號或引號沒成對 | 看錯誤指的那一行，數 `(` `)` `{` `}` |
-| 沒有錯誤但沒反應 | `script.js` 沒載入 | F12 → Network 看有沒有 404；檢查 `<script src>` |
+3. 拿到回答後，自己到 GitHub 網頁打開那個檔案，找到它說的行數
 
-> **讀錯誤訊息的習慣**：先看「什麼錯」（第一行），再看「哪個檔案第幾行」（右邊的 `script.js:5`），點一下會直接跳到那一行。
+✅ 應該看到：Claude 指出檔案和行數，你在 GitHub 上找得到同一段程式碼。
 
-## 6. 對照：Claude 平常怎麼做
+## 5. 審查清單
 
-- Claude 的程式碼開頭一堆 `const xxx = document.getElementById(...)` → 就是 3.3，先把要用的元素找出來
-- `addEventListener("click", ...)` → 就是 3.4，設定「按了按鈕要做什麼」
-- 本課程網站 `assets/js/app.js` 的 `initGlossary()`，術語表的搜尋功能和你這週寫的**幾乎一樣**，打開來對照看看
-- 回報錯誤時，把 **Console 紅字整段複製**給 Claude，比「不能用了」有效 10 倍
+- [ ] Claude 沒有修改檔案
+- [ ] 第 1 題的程式碼，你認得出是 HTML（有 `< >`）
+- [ ] 第 2 題的程式碼，你認得出是 JS，並說得出「找到什麼／什麼時候／做什麼」
+- [ ] 第 3 題的程式碼，你認得出是 CSS（`{ 屬性: 值; }`）
+- [ ] 第 4 題你能畫出：按鈕 → `progress.js` → Apps Script → 試算表 的流程
+
+## 6. 常見狀況
+
+| 狀況 | 處理 |
+|---|---|
+| Claude 引用一大段程式碼，看不懂 | 回它「請只引用最重要的 5 行，每行用中文解釋」 |
+| 行數跟 GitHub 上不一樣 | 可能看的是不同分支；GitHub 上方切換到 `main` 再看 |
+| F12 打開是英文看不懂 | 開發者工具右上角齒輪 → Language 可以改中文或日文 |
 
 ## 7. 小測驗
 
 ```quiz
 { "questions": [
-  { "q": "let count = 0; count = count + 1; 之後 count 是多少？", "options": ["0", "1", "count + 1"], "answer": 1, "explain": "= 是把右邊的結果放進左邊的盒子：0 + 1 = 1。" },
-  { "q": "「每打一個字就執行」應該監聽哪個事件？", "options": ["click", "input", "DOMContentLoaded"], "answer": 1, "explain": "input 在輸入框內容每次改變時觸發。" },
-  { "q": "Console 出現 Cannot read properties of null，最可能的原因是？", "options": ["網路斷線", "getElementById 找不到那個元素", "CSS 寫錯"], "answer": 1, "explain": "null 代表「什麼都沒有」，通常是 id 打錯或 JS 太早執行。" },
-  { "q": "document.querySelectorAll(\"tbody tr\") 括號裡的寫法是？", "options": ["CSS 選擇器", "HTML 標籤", "網址"], "answer": 0, "explain": "跟 W3 的 CSS 選擇器寫法一樣。" },
-  { "q": "寫程式前最好先做什麼？", "options": ["直接開始打", "用中文把步驟寫下來", "先問別人要程式碼"], "answer": 1, "explain": "先想清楚步驟，再翻成程式。之後寫規格書給 Claude Code 也是同一個能力。" }
+  { "q": "看到 .title { font-size: 20px; } 這段，它是什麼、在做什麼？", "options": ["HTML，加一個標題", "CSS，把 title 的字體改成 20px", "JS，按下去改字"], "answer": 1, "explain": "名稱 { 屬性: 值; } 是 CSS；font-size 是字體大小。" },
+  { "q": "btn.addEventListener(\"click\", …) 的 \"click\" 代表？", "options": ["找到什麼", "什麼時候", "做什麼"], "answer": 1, "explain": "click 是事件：被點的時候。" },
+  { "q": "PR 裡看到 - <p>舊</p> 和 + <p>新</p>，代表？", "options": ["加了兩段文字", "把「舊」改成「新」", "刪掉了整個檔案"], "answer": 1, "explain": "紅色 - 是刪掉的，綠色 + 是加上的，合起來就是替換。" },
+  { "q": "看到 SpreadsheetApp.getActiveSpreadsheet()，這段程式最可能在？", "options": ["CSS 檔案", "Apps Script（.gs）", "HTML 檔案"], "answer": 1, "explain": "SpreadsheetApp 是 Google 試算表的功能，只在 Apps Script 裡用。" },
+  { "q": "想快速看懂 Claude 寫的程式，最有效的方法是？", "options": ["自己背所有語法", "要求 Claude 加繁體中文註解", "不要看程式碼"], "answer": 1, "explain": "註解是寫給人看的說明，請 Claude 加上，就能看懂大意。" }
 ] }
 ```
 
 ## 8. 回顧問題
 
-1. 打開本課程的 `assets/js/app.js`，找到 `initGlossary`，用中文寫下它做了哪幾個步驟。
-2. 第 1 階段結束了。HTML、CSS、JS 各用一句話說明它們的分工。
+1. 打開你 W3 的對照表 PR，看 `style.css`，找出「主色」是哪一行。
+2. 第 1 階段結束了。用一句話說明前端、後端、資料，以及 HTML、CSS、JS 各自的分工。
 
 ## 9. 本週術語
 
 | 中文 | English | 日本語 |
 |---|---|---|
-| 變數 | variable | 変数 |
-| 常數 | constant | 定数 |
-| 函式 | function | 関数 |
-| 參數 | parameter / argument | 引数 |
+| 標籤 | tag | タグ |
+| 屬性 | attribute | 属性 |
+| 選擇器 | selector | セレクタ |
 | 事件 | event | イベント |
-| 事件監聽 | event listener | イベントリスナー |
-| 文件物件模型 | DOM | DOM |
-| 條件判斷 | conditional (if/else) | 条件分岐 |
-| 迴圈 | loop | ループ |
+| 函式 | function | 関数 |
+| 變數 | variable | 変数 |
+| 註解 | comment | コメント |
+| 開發者工具 | DevTools | デベロッパーツール |
 | 主控台 | console | コンソール |
-| 錯誤訊息 | error message | エラーメッセージ |
+| 差異 | diff | 差分 |
