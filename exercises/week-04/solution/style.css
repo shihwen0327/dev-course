@@ -1,0 +1,85 @@
+/* ===== 全頁 ===== */
+body {
+  margin: 0;
+  font-family: "Noto Sans TC", "Meiryo", sans-serif;
+  color: #22252a;          /* 深灰，比純黑好讀 */
+  background: #f7f6f2;     /* 米白 */
+  line-height: 1.7;
+}
+
+header,
+main,
+footer {
+  padding: 0 16px;         /* 左右留空，手機上字不會貼邊 */
+}
+
+h1 {
+  color: #1f6f5c;
+  margin-bottom: 0;
+}
+
+/* ===== 表格 ===== */
+.table-wrap {
+  overflow-x: auto;        /* 太寬時可以左右滑 */
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;  /* 相鄰框線合成一條 */
+  background: #fff;
+}
+
+th,
+td {
+  border: 1px solid #e2e0d9;
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th {
+  background: #1f6f5c;
+  color: #fff;
+}
+
+tbody tr:nth-child(even) {
+  background: #f1f7f4;      /* 斑馬紋 */
+}
+
+footer {
+  color: #6b7078;
+  font-size: 14px;
+}
+
+/* ===== 平板、電腦 ===== */
+@media (min-width: 720px) {
+  header,
+  main,
+  footer {
+    max-width: 900px;
+    margin: 0 auto;         /* 左右自動 = 置中 */
+  }
+}
+
+/* ===== 搜尋列（W4 新增） ===== */
+.toolbar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+
+#search {
+  flex: 1;                  /* 佔滿剩下的寬度 */
+  min-width: 200px;
+  font-size: 16px;          /* 16px 以上，iPhone 點進去才不會自動放大 */
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+#count {
+  color: #6b7078;
+  font-size: 14px;
+}
