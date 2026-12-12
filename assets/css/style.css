@@ -128,3 +128,6 @@ textarea { min-height: 120px; }
 .sync-badge.error { color: #c62828; }
 
 footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 20px; }
+
+/* 講義的「本週目標」勾選清單：不要再顯示圓點 */
+.lesson-body li:has(> input[type=checkbox]) { list-style: none; margin-left: -1.4em; }
