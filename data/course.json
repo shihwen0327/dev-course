@@ -1,0 +1,37 @@
+{
+  "title": "自己做系統：24 週自學課程",
+  "phases": [
+    { "id": 1, "title": "網頁怎麼運作", "en": "How the Web Works", "ja": "Web の仕組み", "weeks": [1, 2, 3, 4] },
+    { "id": 2, "title": "Git／GitHub", "en": "Git & GitHub", "ja": "Git と GitHub", "weeks": [5, 6, 7, 8] },
+    { "id": 3, "title": "JavaScript 與資料", "en": "JavaScript & Data", "ja": "JavaScript とデータ", "weeks": [9, 10, 11, 12] },
+    { "id": 4, "title": "Apps Script＋試算表", "en": "Apps Script & Sheets", "ja": "Apps Script とスプレッドシート", "weeks": [13, 14, 15, 16] },
+    { "id": 5, "title": "開發流程與 Claude Code", "en": "Workflow & Claude Code", "ja": "開発フローと Claude Code", "weeks": [17, 18, 19, 20] },
+    { "id": 6, "title": "產品化", "en": "Shipping a Product", "ja": "製品化", "weeks": [21, 22, 23, 24] }
+  ],
+  "weeks": [
+    { "week": 1, "phase": 1, "title": "電腦基本功與第一個網頁", "goals": ["說得出檔案、資料夾、副檔名、路徑的差別", "安裝 VS Code 並建立 index.html", "說得出前端、後端、伺服器各是什麼"], "exercise": "在 VS Code 建第一個 index.html，用瀏覽器打開", "minutes": 150 },
+    { "week": 2, "phase": 1, "title": "HTML：網頁的骨架", "goals": ["看懂標籤、屬性、巢狀結構", "會用 F12 開發者工具查看網頁", "做出工程用語對照表的表格"], "exercise": "工程用語對照表靜態頁", "minutes": 150 },
+    { "week": 3, "phase": 1, "title": "CSS：網頁的外觀", "goals": ["看懂選擇器與屬性", "會用 Flex 排版", "讓頁面在手機上好讀"], "exercise": "對照表排版＋手機版", "minutes": 150 },
+    { "week": 4, "phase": 1, "title": "JavaScript 入門：讓網頁會動", "goals": ["看懂變數、函式、事件", "會用 DOM 抓到元素並改內容", "做出即時搜尋"], "exercise": "對照表加搜尋框", "minutes": 180 },
+    { "week": 5, "phase": 2, "title": "版本控制原理與 Git 安裝", "goals": ["說得出 repo、commit 是什麼", "安裝 Git for Windows", "會用 PowerShell 的 cd、ls"], "exercise": "把對照表變成 git repo，做 3 次 commit", "minutes": 150 },
+    { "week": 6, "phase": 2, "title": "GitHub：把程式放上雲端", "goals": ["會 push、pull、clone", "知道公開 repo 不能放什麼", "會寫 .gitignore"], "exercise": "把對照表推上 GitHub", "minutes": 150 },
+    { "week": 7, "phase": 2, "title": "GitHub Pages：網站上線", "goals": ["說得出靜態網站怎麼被放到網路上", "開啟 GitHub Pages", "看懂網址結構"], "exercise": "對照表上線，用手機打開", "minutes": 120 },
+    { "week": 8, "phase": 2, "title": "分支、Pull Request 與 diff", "goals": ["會開分支、合併", "會開 PR 並看懂 diff", "會處理簡單的衝突"], "exercise": "開分支改功能、自己開 PR、合併", "minutes": 180 },
+    { "week": 9, "phase": 3, "title": "陣列、物件與資料和畫面分離", "goals": ["看懂陣列、物件、迴圈", "說得出為什麼資料要和畫面分開"], "exercise": "術語改存在 glossary.json，由 JS 產生表格", "minutes": 150 },
+    { "week": 10, "phase": 3, "title": "JSON、fetch 與讀錯誤訊息", "goals": ["會用 fetch 讀 JSON", "看懂 async/await", "會在 Console 找錯誤"], "exercise": "讀取 JSON 檔、故意製造錯誤再修好", "minutes": 180 },
+    { "week": 11, "phase": 3, "title": "瀏覽器儲存", "goals": ["會用 localStorage", "說得出 IndexedDB 適合什麼", "理解檔案只在本機處理的做法"], "exercise": "對照表加「我的收藏」", "minutes": 150 },
+    { "week": 12, "phase": 3, "title": "拆解 cad-viewer", "goals": ["看懂 cad-viewer 的檔案結構", "說得出 PWA 與離線的原理", "在分支改一個小地方"], "exercise": "回答拆解問題清單＋小修改", "minutes": 180 },
+    { "week": 13, "phase": 4, "title": "試算表當資料庫", "goals": ["會設計表頭與 ID", "會打開 Apps Script 編輯器", "會用 SpreadsheetApp 讀寫"], "exercise": "寫函式讀寫試算表", "minutes": 150 },
+    { "week": 14, "phase": 4, "title": "Apps Script Web App", "goals": ["看懂 doGet／doPost", "會部署與更新版本", "說得出執行身分與存取權的差別"], "exercise": "部署一個回傳 JSON 的 API", "minutes": 180 },
+    { "week": 15, "phase": 4, "title": "網頁串接 Apps Script", "goals": ["說得出 CORS 是什麼", "會用 Token 保護 API", "密鑰放在 Script Properties"], "exercise": "本課程網站的進度同步", "minutes": 180 },
+    { "week": 16, "phase": 4, "title": "拆解 kakeibo 與 clasp", "goals": ["畫出 kakeibo 的資料流程", "會用 clasp 把 Apps Script 放進 git"], "exercise": "畫出 kakeibo 資料流程圖", "minutes": 150 },
+    { "week": 17, "phase": 5, "title": "開發流程與需求書", "goals": ["說得出需求→規格→實作→測試→發佈", "會寫需求書"], "exercise": "F23P2 材料清單功能的需求書", "minutes": 150 },
+    { "week": 18, "phase": 5, "title": "規格書與 CLAUDE.md", "goals": ["會寫資料結構與驗收條件", "會寫 CLAUDE.md"], "exercise": "需求書轉成規格書＋CLAUDE.md", "minutes": 150 },
+    { "week": 19, "phase": 5, "title": "用 Claude Code 開發與審查 PR", "goals": ["會下指示給 Claude Code", "會審查 PR 並實機測試"], "exercise": "讓 Claude Code 在分支實作，自己審查", "minutes": 180 },
+    { "week": 20, "phase": 5, "title": "除錯思路", "goals": ["會重現與縮小問題範圍", "會看 Console 與 Network", "會寫清楚的錯誤回報"], "exercise": "修 3 個預先埋好的 bug", "minutes": 180 },
+    { "week": 21, "phase": 6, "title": "版本號與發佈", "goals": ["看懂 SemVer", "會寫 CHANGELOG", "會建立 GitHub Release"], "exercise": "對照表發佈 v1.0.0", "minutes": 120 },
+    { "week": 22, "phase": 6, "title": "授權與程式碼保護", "goals": ["說得出常見 LICENSE 的差別", "知道公開 repo 的風險", "比較付費發佈方案"], "exercise": "比較 CAD Viewer 的發佈方案", "minutes": 150 },
+    { "week": 23, "phase": 6, "title": "販售、隱私與條款", "goals": ["比較付費下載平台", "理解授權碼的概念", "會寫隱私說明"], "exercise": "CAD Viewer 商品頁與隱私說明草稿", "minutes": 150 },
+    { "week": 24, "phase": 6, "title": "期末專題：規劃自己的系統", "goals": ["完成需求書、規格書、CLAUDE.md"], "exercise": "交給 Claude Code 就能開工的規格書", "minutes": 180 }
+  ]
+}
