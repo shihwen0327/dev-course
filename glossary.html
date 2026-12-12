@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>術語表｜dev-course</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="glossary">
+  <!-- 頁首：每頁都一樣 -->
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html">dev-course</a>
+      <nav class="site-nav">
+        <a href="index.html">課程</a>
+        <a href="glossary.html" class="active">術語表</a>
+        <a href="settings.html">設定</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>術語表　Glossary／用語集</h1>
+    <div class="filters">
+      <input id="g-search" type="search" placeholder="搜尋中文、English、日本語…">
+      <select id="g-phase"></select>
+    </div>
+    <p id="g-count" class="muted small"></p>
+    <div class="table-wrap">
+      <table class="glossary-table">
+        <thead><tr><th>中文</th><th>English</th><th>日本語</th><th>說明</th><th>週</th></tr></thead>
+        <tbody id="g-body"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer>dev-course — Wen 的自學課程</footer>
+
+  <!-- 程式載入順序：函式庫 → 功能模組 → 主程式 -->
+  <script src="assets/vendor/marked.min.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
